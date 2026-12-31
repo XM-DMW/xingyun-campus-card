@@ -1,0 +1,690 @@
+/* 星云校园卡 · 界面样式
+ * 自定义类名使用中文拼音，颜色与圆角统一由变量管理。
+ */
+:root {
+  --ShenLan: #0B1238;
+  --ShenLan2: #141C52;
+  --Lan: #5B5BF7;
+  --Qing: #20C9C0;
+  --Zi: #8B6CF6;
+  --Cheng: #FF9466;
+  --Hong: #FF5F7A;
+  --Lv: #19B88A;
+  --WenZi: #131B3A;
+  --WenZi2: #5F6A8C;
+  --WenZi3: #96A0BC;
+  --BeiJing: #F4F6FC;
+  --Xian: #EBEFF9;
+  --YinYing: 0 14px 36px rgba(35, 50, 110, .08);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  color: var(--WenZi);
+  background: var(--BeiJing);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body.TanChuangKaiQi { overflow: hidden; }
+button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; padding: 0; }
+input, select { font: inherit; }
+h1, h2, h3, p { margin-top: 0; }
+[hidden] { display: none !important; }
+.TuBiaoKu { position: absolute; width: 0; height: 0; overflow: hidden; }
+.TuBiao {
+  width: 20px; height: 20px; flex: none; display: inline-block; vertical-align: middle;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.HuiSeWenZi { color: var(--WenZi3); }
+.YouDuiQi { text-align: right; }
+.JinE.Jia { color: #10A88C; }
+.JinE.Jian { color: #1E284B; }
+
+/* ==================== 登录页 ==================== */
+.DengLuYe { min-height: 100vh; background: #090E2E; }
+.DengLuBeiJing {
+  min-height: 100vh; position: relative; overflow: hidden; display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(430px, .92fr);
+  padding: 36px 5vw 32px;
+  background:
+    radial-gradient(900px 560px at 78% 8%, rgba(74, 92, 235, .34) 0, transparent 62%),
+    radial-gradient(780px 620px at 6% 96%, rgba(22, 164, 190, .23) 0, transparent 62%),
+    linear-gradient(135deg, #080D2B 0%, #0F1747 48%, #153A78 100%);
+}
+.LiuGuang { position: absolute; border-radius: 50%; filter: blur(12px); pointer-events: none; }
+.LiuGuangYi { width: 560px; height: 560px; left: -210px; top: -250px; background: radial-gradient(circle, rgba(108, 94, 255, .55), transparent 68%); }
+.LiuGuangEr { width: 480px; height: 480px; right: -160px; bottom: -230px; background: radial-gradient(circle, rgba(32, 201, 192, .32), transparent 68%); }
+.DengLuZuo {
+  position: relative; z-index: 1; color: #fff; display: flex; flex-direction: column;
+  justify-content: space-between; padding: 4px 30px 6px 0;
+}
+.PinPaiBiao { display: flex; align-items: center; gap: 12px; }
+.PinPaiTuBiao {
+  width: 44px; height: 44px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #6E6AFF 0%, #38CFDA 100%); color: #fff;
+  box-shadow: 0 12px 26px rgba(79, 83, 240, .4), inset 0 0 0 1px rgba(255, 255, 255, .25);
+}
+.PinPaiTuBiao .TuBiao { width: 24px; height: 24px; }
+.PinPaiBiao b { display: block; font-size: 17px; letter-spacing: .8px; line-height: 1.3; }
+.PinPaiBiao small { display: block; font-size: 9.5px; letter-spacing: 2.4px; color: rgba(255, 255, 255, .48); margin-top: 3px; }
+.PinPaiBai small { color: rgba(255, 255, 255, .4); }
+.ZhuangShiXiao {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #C6C7FF; letter-spacing: 1px;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .11); border-radius: 99px; padding: 6px 13px;
+}
+.ZhuangShiXiao .TuBiao { width: 14px; height: 14px; color: #8FE9E3; }
+.DengLuZuo h1 { margin: 16px 0 16px; font-size: clamp(46px, 4.7vw, 68px); line-height: 1.14; font-weight: 800; letter-spacing: 1.5px; }
+.DengLuZuo h1 span {
+  background: linear-gradient(96deg, #9EF3E9 0%, #B7B5FF 55%, #FFD1A6 105%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ZhuTiMiaoShu { margin: 0 0 4px; font-size: 15px; line-height: 1.9; color: rgba(255, 255, 255, .63); max-width: 500px; }
+.DengLuKaZhanShi { position: relative; width: 460px; height: 280px; margin: 2px 0 6px 10px; }
+.ZhanShiKa { position: absolute; border-radius: 26px; }
+.ZhanShiKaYi {
+  width: 334px; height: 200px; left: 12px; top: 36px; transform: rotate(-11deg);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .03));
+  border: 1px solid rgba(255, 255, 255, .14);
+}
+.ZhanShiKaEr {
+  width: 334px; height: 200px; left: 38px; top: 30px; transform: rotate(7deg);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .03));
+  border: 1px solid rgba(255, 255, 255, .12);
+}
+.ZhanShiZhuKa {
+  width: 354px; height: 212px; left: 24px; top: 22px; padding: 19px 24px 17px; overflow: hidden; transform: rotate(-2deg);
+  display: flex; flex-direction: column; justify-content: space-between;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 255, 255, .32) 0, transparent 32%),
+    linear-gradient(130deg, #3B39CA 0%, #5B5BF7 36%, #2384D9 72%, #20C9C0 120%);
+  box-shadow: 0 28px 60px rgba(4, 8, 42, .52), inset 0 1px 0 rgba(255, 255, 255, .32);
+}
+.ZhanShiKaDing { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+.ZhanShiKaDing span { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; letter-spacing: .4px; }
+.ZhanShiKaDing .TuBiao { width: 17px; height: 17px; }
+.ZhanShiKaDing em { font-style: normal; font-size: 9px; letter-spacing: 1.8px; opacity: .7; border: 1px solid rgba(255, 255, 255, .28); border-radius: 99px; padding: 3px 8px; }
+.ZhanShiKaYuE { position: relative; z-index: 1; }
+.ZhanShiKaYuE small { display: block; font-size: 11px; opacity: .74; margin-bottom: 1px; }
+.ZhanShiKaYuE strong { font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 38px; font-weight: 700; letter-spacing: .5px; line-height: 1.1; }
+.ZhanShiKaYuE strong small { display: inline; font-size: 21px; opacity: .9; margin-left: 2px; }
+.ZhanShiKaDi { display: flex; justify-content: space-between; font-size: 11.5px; letter-spacing: 1px; opacity: .93; position: relative; z-index: 1; }
+.ZhanShiKaHuan { position: absolute; width: 240px; height: 240px; right: -100px; top: -110px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .18); }
+.ZhanShiKaHuan:after { content: ""; position: absolute; inset: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .13); }
+.ZhanShiFuPiao {
+  position: absolute; display: flex; align-items: center; gap: 9px; padding: 10px 14px 10px 11px; border-radius: 17px;
+  background: rgba(255, 255, 255, .97); color: #1A2146; box-shadow: 0 18px 38px rgba(5, 10, 45, .36);
+  animation: FuDong 5s ease-in-out infinite;
+}
+.FuPiaoYi { right: 2px; top: 16px; }
+.FuPiaoEr { left: 0; bottom: 2px; animation-delay: -2.5s; }
+.FuPiaoTu { width: 32px; height: 32px; border-radius: 11px; background: #E9F9F4; color: #10A88C; display: flex; align-items: center; justify-content: center; }
+.FuPiaoTu.Qing { background: #EEF1FF; color: #5B5BF7; }
+.FuPiaoTu .TuBiao { width: 17px; height: 17px; stroke-width: 2; }
+.ZhanShiFuPiao b { display: block; font-size: 12px; line-height: 1.35; }
+.ZhanShiFuPiao small { display: block; font-size: 10px; color: #7D88A6; margin-top: 2px; }
+@keyframes FuDong { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.MaiDianLieBiao { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 11.5px; color: rgba(255, 255, 255, .63); }
+.MaiDianLieBiao span { display: inline-flex; align-items: center; gap: 5px; }
+.MaiDianLieBiao .TuBiao { width: 14px; height: 14px; color: #6FE7D8; stroke-width: 2.2; }
+.DengLuJiaoZhu { font-size: 10.5px; color: rgba(255, 255, 255, .34); letter-spacing: .3px; }
+.DengLuYou { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
+.DengLuKa {
+  width: min(100%, 462px); background: #fff; border-radius: 32px; padding: 36px 38px 26px;
+  box-shadow: 0 40px 90px rgba(3, 8, 35, .5), 0 0 0 1px rgba(255, 255, 255, .4) inset;
+}
+.DengLuBiaoQian { display: inline-flex; padding: 5px 12px; border-radius: 99px; background: #F0EEFF; color: #5A57ED; font-size: 10.5px; font-weight: 700; letter-spacing: .8px; }
+.DengLuKa h2 { margin: 12px 0 5px; font-size: 28px; letter-spacing: .3px; font-weight: 800; }
+.DengLuMiaoShu { margin: 0 0 2px; font-size: 12.5px; color: var(--WenZi2); }
+.BiaoQian { display: block; font-size: 12px; font-weight: 600; color: #566186; margin: 13px 0 7px; }
+.ShuRuKuang {
+  display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 15px; border-radius: 15px;
+  background: #F6F8FE; border: 1.5px solid transparent; color: #8A95B4; transition: .18s;
+}
+.ShuRuKuang:focus-within { background: #fff; border-color: #7876FF; box-shadow: 0 0 0 4px rgba(91, 91, 247, .09); color: #5B5BF7; }
+.ShuRuKuang .TuBiao { width: 18px; height: 18px; }
+.ShuRuKuang input { flex: 1; min-width: 0; height: 100%; border: none; outline: none; background: transparent; color: #162041; font-size: 14px; }
+.ShuRuKuang input::placeholder { color: #A8B0C6; }
+.CuoWuTiShi { min-height: 22px; padding-top: 6px; font-size: 12px; color: #E85470; }
+.DengLuAnNiu {
+  width: 100%; height: 52px; border-radius: 16px; color: #fff; font-size: 15px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  background: linear-gradient(105deg, #4F4BE8 0%, #6D5CF7 55%, #4F95F4 120%);
+  box-shadow: 0 14px 26px rgba(80, 75, 235, .28); transition: .2s;
+}
+.DengLuAnNiu:hover { transform: translateY(-1px); box-shadow: 0 18px 30px rgba(80, 75, 235, .34); }
+.DengLuAnNiu .TuBiao { width: 18px; height: 18px; }
+.FenGeXian { display: flex; align-items: center; gap: 11px; margin: 18px 0 13px; color: #A2ABC2; font-size: 10.5px; }
+.FenGeXian:before, .FenGeXian:after { content: ""; flex: 1; height: 1px; background: #ECF0F9; }
+.YiJianDengLuLie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.YiJianAnNiu {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px 10px;
+  background: #FAFBFF; border: 1px solid #E9EDF9; border-radius: 16px; transition: .18s;
+}
+.YiJianAnNiu:hover { border-color: #C9C7FF; background: #F6F5FF; transform: translateY(-2px); }
+.YiJianAnNiu b { font-size: 12.5px; }
+.YiJianAnNiu small { font-size: 10.5px; color: #8C97B3; }
+.YiJianTu { width: 34px; height: 34px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.YiJianTu .TuBiao { width: 17px; height: 17px; }
+.YiJianTu.XueSheng { background: #EEF1FF; color: #5B5BF7; }
+.YiJianTu.YeWu { background: #EAF9F6; color: #12A495; }
+.YiJianTu.GuanLi { background: #FFF3E9; color: #E68C4B; }
+.DengLuJiao { margin-top: 14px; text-align: center; font-size: 10.5px; line-height: 1.7; color: #9AA4BD; }
+.DengLuJiao b { color: #5A6280; }
+
+/* ==================== 学生端舞台与手机框 ==================== */
+.XueShengKe {
+  position: relative; overflow: hidden; min-height: 100vh;
+  background:
+    radial-gradient(900px 640px at 12% 4%, rgba(63, 69, 200, .55) 0, transparent 62%),
+    radial-gradient(820px 640px at 96% 96%, rgba(13, 110, 142, .42) 0, transparent 58%),
+    linear-gradient(135deg, #080D2B 0%, #10184A 48%, #13295D 100%);
+}
+.WuTaiGuang { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(6px); }
+.WuTaiGuangYi { width: 460px; height: 460px; left: -180px; top: -180px; background: radial-gradient(circle, rgba(104, 92, 255, .38), transparent 68%); }
+.WuTaiGuangEr { width: 520px; height: 520px; right: -200px; bottom: -240px; background: radial-gradient(circle, rgba(30, 201, 192, .24), transparent 68%); }
+.XueShengWuTai { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 7vw; padding: 22px 5vw; }
+.WuTaiZuo { color: #fff; max-width: 590px; min-width: 0; }
+.WuTaiZhuTi { margin-top: 58px; }
+.WuTaiXiaoPian { font-size: 11px; letter-spacing: 2.4px; color: #9CA5FF; font-weight: 600; }
+.WuTaiZhuTi h2 { margin: 15px 0 18px; font-size: clamp(38px, 4vw, 56px); line-height: 1.17; letter-spacing: 1px; font-weight: 800; }
+.WuTaiZhuTi h2 span { background: linear-gradient(92deg, #8EEFE4, #A9A8FF 72%, #FFC9A3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.WuTaiZhuTi p { margin: 0 0 26px; max-width: 510px; font-size: 14.5px; line-height: 1.9; color: rgba(255, 255, 255, .6); }
+.WuTaiGongNeng { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 30px; }
+.WuTaiGongNengKa {
+  background: rgba(255, 255, 255, .065); border: 1px solid rgba(255, 255, 255, .11); border-radius: 18px;
+  padding: 16px 15px 15px; display: flex; flex-direction: column; gap: 5px; backdrop-filter: blur(10px);
+}
+.WuTaiGongNengKa .TuBiao { width: 23px; height: 23px; color: #8CEBE1; margin-bottom: 4px; }
+.WuTaiGongNengKa b { font-size: 14px; }
+.WuTaiGongNengKa small { font-size: 11px; color: rgba(255, 255, 255, .48); }
+.WuTaiJiaoZhu { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: rgba(255, 255, 255, .46); }
+.LvDian { width: 7px; height: 7px; border-radius: 50%; background: #57E3B7; box-shadow: 0 0 0 4px rgba(87, 227, 183, .12); }
+.ShouJiQu { flex: none; display: flex; justify-content: center; }
+.ShouJiKuang {
+  width: 430px; height: 928px; max-height: 94vh; padding: 11px; border-radius: 58px; background: #0A0E23;
+  box-shadow: 0 46px 100px rgba(0, 0, 0, .56), 0 0 0 1px rgba(255, 255, 255, .13), inset 0 0 0 2px rgba(255, 255, 255, .05);
+}
+.ShouJiPing {
+  position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 48px;
+  background: linear-gradient(180deg, #F8FAFF 0%, #EEF2FC 100%); display: flex; flex-direction: column;
+}
+.ShouJiZhuangTaiLan {
+  height: 38px; flex: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 25px 0; color: #121735; font-size: 13px; font-weight: 700; letter-spacing: .4px;
+}
+.ZhuangTaiTu { display: flex; align-items: center; gap: 4px; }
+.ZhuangTaiTu .TuBiao { width: 16px; height: 16px; stroke-width: 2; }
+.ShouJiNeiRong { flex: 1; overflow-y: auto; padding: 4px 18px 96px; scrollbar-width: none; }
+.ShouJiNeiRong::-webkit-scrollbar { display: none; }
+.DiBuDaoHang {
+  position: absolute; left: 16px; right: 16px; bottom: 14px; height: 66px; z-index: 5;
+  display: flex; align-items: center; justify-content: space-around;
+  background: #fff; border: 1px solid rgba(226, 232, 250, .95); border-radius: 26px;
+  box-shadow: 0 12px 30px rgba(32, 45, 105, .14);
+}
+.DaoHangXiang { width: 70px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; border-radius: 16px; color: #8E97B4; font-size: 10.5px; transition: .2s; }
+.DaoHangXiang .TuBiao { width: 22px; height: 22px; }
+.DaoHangXiang.HuoDong { color: #5452F5; font-weight: 700; }
+.DaoHangXiang.HuoDong .TuBiao { stroke-width: 2.1; }
+
+/* ==================== 学生端页面 ==================== */
+.YeTou { display: flex; justify-content: space-between; align-items: center; padding: 8px 2px 13px; }
+.HuiYing, .YeBiaoTi { font-size: 22px; font-weight: 800; letter-spacing: .1px; line-height: 1.3; }
+.YeTouFu { margin-top: 4px; font-size: 12px; color: var(--WenZi2); }
+.TongZhiAnNiu { position: relative; width: 40px; height: 40px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; color: #515C86; box-shadow: 0 6px 16px rgba(40, 55, 110, .07); }
+.TongZhiAnNiu .TuBiao { width: 19px; height: 19px; }
+.HongDian { position: absolute; right: 10px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: #FF6B7D; border: 1.5px solid #fff; }
+.TouBuYuanAn { width: 40px; height: 40px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; color: #515C86; box-shadow: 0 6px 16px rgba(40, 55, 110, .07); }
+.TouBuYuanAn .TuBiao { width: 18px; height: 18px; }
+.XiaoYuanKaKa {
+  position: relative; overflow: hidden; min-height: 206px; padding: 19px 22px 17px; border-radius: 26px; color: #fff;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(128deg, #3937C8 0%, #5B5BF7 34%, #2384D9 72%, #20C9C0 118%);
+  box-shadow: 0 18px 36px rgba(63, 73, 205, .3);
+}
+.KaHuan { position: absolute; width: 235px; height: 235px; right: -82px; top: -105px; border-radius: 50%; background: radial-gradient(circle at 38% 38%, rgba(255, 255, 255, .32), rgba(255, 255, 255, 0) 68%); pointer-events: none; }
+.KaHuanEr { width: 160px; height: 160px; right: auto; top: auto; left: -68px; bottom: -86px; background: radial-gradient(circle, rgba(255, 255, 255, .15), transparent 68%); }
+.KaGuangBan { position: absolute; width: 180px; height: 340px; right: 56px; top: -74px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .1), transparent); transform: rotate(24deg); pointer-events: none; }
+.KaDingBu, .KaZhongBu, .KaDiBu { position: relative; z-index: 1; }
+.KaDingBu { display: flex; align-items: center; justify-content: space-between; }
+.KaPinPai { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; letter-spacing: .5px; }
+.KaPinPai .TuBiao { width: 18px; height: 18px; }
+.KaFenLei { font-size: 9px; letter-spacing: 2.2px; font-weight: 600; opacity: .66; }
+.KaYuEBiaoQian { font-size: 11px; letter-spacing: .4px; opacity: .76; margin: 5px 0 1px; }
+.KaYuE { display: flex; align-items: baseline; gap: 5px; font-family: "Bahnschrift", "Segoe UI", sans-serif; font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: .5px; }
+.KaYuE .KaZhengShu { font-size: 44px; }
+.KaYuE small { font-size: 23px; font-weight: 700; opacity: .9; }
+.KaDiBu { display: flex; align-items: flex-end; gap: 23px; margin-top: 3px; }
+.KaXinXi small { display: block; font-size: 9.5px; opacity: .62; margin-bottom: 1px; }
+.KaXinXi b { display: block; font-size: 12px; font-weight: 600; letter-spacing: .4px; white-space: nowrap; }
+.KaZhuangTai {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 99px;
+  font-size: 10.5px; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .24); white-space: nowrap;
+}
+.KaZhuangTai i { width: 6px; height: 6px; border-radius: 50%; background: #79F7CE; box-shadow: 0 0 0 3px rgba(121, 247, 206, .18); }
+.KaZhuangTai.GuaShi i { background: #FFD37A; box-shadow: 0 0 0 3px rgba(255, 211, 122, .18); }
+.XiaoYuanKaKa.KaYiGuaShi { filter: saturate(.6); background: linear-gradient(128deg, #3B416C 0%, #545A86 48%, #5C6D90 110%); box-shadow: 0 14px 30px rgba(45, 55, 95, .24); }
+.KuaiJieCaoZuo {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 13px; padding: 13px 8px 11px;
+  background: #fff; border-radius: 22px; box-shadow: 0 8px 24px rgba(36, 48, 110, .05);
+}
+.KuaiJieXiang { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: #424C70; }
+.KuaiJieTu { width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; transition: .18s; }
+.KuaiJieXiang:hover .KuaiJieTu { transform: translateY(-2px) scale(1.04); }
+.KuaiJieTu .TuBiao { width: 21px; height: 21px; stroke-width: 2; }
+.KuaiJieZi { background: #EEEDFF; color: #5B5BF7; }
+.KuaiJieQing { background: #E6F9F7; color: #13A99F; }
+.KuaiJieLan { background: #E8F2FF; color: #2F80ED; }
+.KuaiJieHong { background: #FFEEF0; color: #F05870; }
+.YueDuKa { margin-top: 13px; padding: 13px 16px 12px; background: #fff; border-radius: 22px; box-shadow: 0 8px 24px rgba(36, 48, 110, .05); }
+.YueDuTou { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.YueDuTou h3 { margin: 0; font-size: 13.5px; font-weight: 700; }
+.YueDuTou small { font-size: 10.5px; color: var(--WenZi3); }
+.YueDuShuJu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.YueDuXiang { padding-right: 8px; }
+.YueDuXiang span { display: block; margin-bottom: 2px; font-size: 10.5px; color: var(--WenZi2); }
+.YueDuXiang b { display: block; font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 17px; font-weight: 700; letter-spacing: .2px; line-height: 1.35; }
+.YueDuXiang b small { font-family: inherit; font-size: 10px; font-weight: 500; color: var(--WenZi3); }
+.YueDuXiang b.LvWen { color: #10A88C; }
+.ZhangDanQu { margin-top: 15px; }
+.QuTou { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 8px; }
+.QuTou h3 { margin: 0; font-size: 14.5px; font-weight: 700; }
+.WenZiAnNiu { display: inline-flex; align-items: center; gap: 2px; color: var(--WenZi3); font-size: 11.5px; white-space: nowrap; }
+.WenZiAnNiu:hover { color: #5B5BF7; }
+.WenZiAnNiu .TuBiao { width: 14px; height: 14px; }
+.ZhangDanKa { background: #fff; border-radius: 22px; padding: 3px 14px; box-shadow: 0 8px 24px rgba(36, 48, 110, .05); }
+.ZhangDanHang { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid #F2F4FB; }
+.ZhangDanHang:last-child { border-bottom: none; }
+.ZhangDanTu { width: 37px; height: 37px; flex: none; border-radius: 13px; display: flex; align-items: center; justify-content: center; }
+.ZhangDanTu .TuBiao { width: 19px; height: 19px; stroke-width: 1.9; }
+.CanYin { background: #FFF2E8; color: #F27B3D; }
+.ChaoShi { background: #EAF3FF; color: #3E84F0; }
+.JiaoTong { background: #E9F9F5; color: #10A88C; }
+.TuShu { background: #F1EDFF; color: #7A5CF0; }
+.ShengHuo { background: #FFF7E3; color: #D99A1C; }
+.ChongZhi { background: #E9F8F1; color: #16A36F; }
+.QiTa { background: #EEF1F8; color: #6C7896; }
+.ZhangDanZhong { flex: 1; min-width: 0; }
+.ZhangDanZhong b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; }
+.ZhangDanZhong small { display: block; margin-top: 2px; font-size: 10.5px; color: var(--WenZi3); }
+.ZhangDanJinE { font-family: "Bahnschrift", "Segoe UI", sans-serif; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.ZhangDanJinE.Jian { color: #1B2448; }
+.ZhangDanJinE.Jia { color: #16A36F; }
+.KongZhuangTai { padding: 34px 16px; text-align: center; color: var(--WenZi3); font-size: 12px; }
+.KongZhuangTai .TuBiao { display: block; width: 34px; height: 34px; margin: 0 auto 9px; color: #C1CAE0; }
+
+/* 账单页 */
+.ZhangDanZongLan {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  padding: 17px 19px; border-radius: 24px; color: #fff;
+  background: linear-gradient(125deg, #242561 0%, #4E4AEF 58%, #2A9BD9 124%);
+  box-shadow: 0 16px 34px rgba(55, 63, 190, .28);
+}
+.ZongLanXiang { position: relative; z-index: 1; }
+.ZongLanXiang small { font-size: 11px; opacity: .75; }
+.ZongLanXiang b { display: block; margin: 5px 0 2px; font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 25px; font-weight: 700; line-height: 1.2; }
+.ZongLanXiang span { font-size: 10px; opacity: .66; }
+.ZongLanZhuangShi { position: absolute; right: -24px; bottom: -30px; width: 120px; height: 120px; border-radius: 50%; background: rgba(255, 255, 255, .08); display: flex; align-items: center; justify-content: center; }
+.ZongLanZhuangShi:after { content: ""; position: absolute; inset: 21px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .15); }
+.ZongLanZhuangShi .TuBiao { width: 34px; height: 34px; color: rgba(255, 255, 255, .55); }
+.ShaiXuanTiao { display: flex; gap: 7px; margin: 13px 0 10px; padding: 5px; background: #fff; border-radius: 18px; box-shadow: 0 6px 18px rgba(36, 48, 110, .05); }
+.ShaiXuanAn { flex: 1; padding: 8px 0; border-radius: 13px; font-size: 12px; font-weight: 600; color: #7D88A8; transition: .18s; }
+.ShaiXuanAn.HuoDong { background: #F0EEFF; color: #5552F0; }
+.FenZu { margin-bottom: 13px; }
+.FenZuBiaoTou { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 7px; }
+.FenZuBiaoTou b { font-size: 12px; color: #354067; }
+.FenZuZhi { font-size: 10.5px; color: var(--WenZi3); }
+.GeRenKa { display: flex; align-items: center; gap: 12px; padding: 15px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgba(36, 48, 110, .05); }
+.DaTouXiang { width: 52px; height: 52px; border-radius: 18px; flex: none; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 21px; font-weight: 700; box-shadow: 0 8px 16px rgba(60, 70, 160, .18); }
+.GeRenWenZi { flex: 1; min-width: 0; }
+.GeRenWenZi h3 { margin: 0 0 3px; font-size: 17px; }
+.GeRenWenZi p { margin: 0; font-size: 11px; color: var(--WenZi2); }
+.JueSePian { display: inline-flex; align-items: center; justify-content: center; padding: 4px 9px; border-radius: 8px; background: #F2F4FB; color: #617093; font-size: 10.5px; font-weight: 600; font-style: normal; white-space: nowrap; }
+.JueSePian.XueSheng { background: #EEF3FF; color: #3C76E0; }
+.JueSePian.YeWu { background: #EAF9F6; color: #0C998E; }
+.JueSePian.GuanLi { background: #F1EEFF; color: #6458E6; }
+.XinXiKa { margin-top: 13px; padding: 4px 15px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgba(36, 48, 110, .05); }
+.XinXiHang { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #F2F4FA; font-size: 12px; }
+.XinXiHang:last-child { border-bottom: none; }
+.XinXiHang span { display: inline-flex; align-items: center; gap: 8px; color: var(--WenZi2); }
+.XinXiHang span .TuBiao { width: 17px; height: 17px; color: #7884AA; }
+.XinXiHang b { font-weight: 600; color: #1A2445; }
+.CaoZuoLieBiao { margin-top: 13px; padding: 3px 14px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgba(36, 48, 110, .05); }
+.CaoZuoHang { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid #F2F4FA; font-size: 12.5px; color: #394361; }
+.CaoZuoHang:last-child { border-bottom: none; }
+.CaoZuoHang span { display: inline-flex; align-items: center; gap: 9px; }
+.CaoZuoHang span .TuBiao { width: 17px; height: 17px; color: #7682A8; }
+.CaoZuoHang > .TuBiao { width: 15px; height: 15px; color: #B3BCD2; }
+.CaoZuoHang.HongWen { color: #E55C72; }
+.CaoZuoHang.HongWen span .TuBiao { color: #E55C72; }
+.WeiKaiKaKa { margin-bottom: 13px; padding: 25px 20px 23px; border-radius: 24px; background: rgba(255, 255, 255, .72); border: 1px dashed #CFD7EC; text-align: center; }
+.WeiKaiKaKa > .TuBiao { width: 38px; height: 38px; margin-bottom: 9px; color: #8C97B8; }
+.WeiKaiKaKa h3 { margin: 0 0 6px; font-size: 16px; }
+.WeiKaiKaKa p { margin: 0 auto 10px; max-width: 290px; font-size: 11.5px; line-height: 1.75; color: var(--WenZi2); }
+.WeiKaiKaKa span { font-size: 11px; color: var(--WenZi3); font-family: "Bahnschrift", "Consolas", monospace; }
+
+/* ==================== 弹窗与提示 ==================== */
+.TanChuangZhao { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(8, 12, 40, .52); backdrop-filter: blur(6px); animation: TanChu .22s ease; }
+.TanChuangKa { width: min(100%, 424px); max-height: 88vh; overflow-y: auto; padding: 23px 22px 21px; background: #fff; border-radius: 28px; box-shadow: 0 30px 80px rgba(3, 8, 35, .45); animation: FuQi .28s cubic-bezier(.2, .8, .3, 1); scrollbar-width: none; }
+.TanChuangKa::-webkit-scrollbar { display: none; }
+@keyframes TanChu { from { opacity: 0; } to { opacity: 1; } }
+@keyframes FuQi { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+.TanChuangTou { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+.TanChuangBiao { font-size: 20px; font-weight: 800; line-height: 1.3; }
+.TanChuangFu { margin-top: 4px; font-size: 11.5px; color: var(--WenZi2); }
+.GuanBiAnNiu { width: 34px; height: 34px; flex: none; border-radius: 50%; background: #F3F5FB; color: #6E7896; display: flex; align-items: center; justify-content: center; }
+.GuanBiAnNiu .TuBiao { width: 16px; height: 16px; }
+.ChongZhiYuE { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: #F6F8FE; font-size: 12px; color: var(--WenZi2); }
+.ChongZhiYuE b { font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 17px; color: #1A2342; }
+.JinEXuanZe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.JinEChip { height: 52px; border-radius: 15px; border: 1.5px solid #E8ECF7; background: #fff; color: #273050; font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: .18s; }
+.JinEChip.XuanZhong { border-color: #5B5BF7; background: #F0EEFF; color: #4D4AE8; box-shadow: 0 4px 12px rgba(91, 91, 247, .15); }
+.ZiDingYiJinE { display: flex; align-items: center; gap: 6px; height: 51px; margin-top: 9px; padding: 0 14px; background: #F6F8FE; border: 1.5px solid transparent; border-radius: 15px; }
+.ZiDingYiJinE:focus-within { background: #fff; border-color: #5B5BF7; box-shadow: 0 0 0 4px rgba(91, 91, 247, .08); }
+.ZiDingYiJinE span { font-size: 16px; font-weight: 700; color: #555F80; }
+.ZiDingYiJinE input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: #1A2342; font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 20px; font-weight: 700; }
+.ZhiFuFangShiLie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ZhiFuFangAn { height: 43px; border-radius: 13px; border: 1.5px solid #E8ECF7; background: #fff; color: #596485; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; transition: .18s; }
+.ZhiFuFangAn.XuanZhong { border-color: #43C9BE; background: #EFFBF9; color: #0E948A; }
+.DingDanHang { display: flex; align-items: center; justify-content: space-between; margin: 15px 0 11px; padding-top: 13px; border-top: 1px dashed #E4E9F4; font-size: 12px; color: #637092; }
+.DingDanHang em { font-style: normal; font-size: 10px; color: #A0AAC1; margin-left: 3px; }
+.DingDanHang b { font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 19px; color: #1A2342; }
+.ZhuYaoAnNiu {
+  width: 100%; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  color: #fff; font-size: 14.5px; font-weight: 700;
+  background: linear-gradient(108deg, #5654F4 0%, #7C5CF6 56%, #22B8D6 128%);
+  box-shadow: 0 10px 22px rgba(83, 87, 240, .28); transition: .18s;
+}
+.ZhuYaoAnNiu:hover { transform: translateY(-1px); }
+.ZhuYaoAnNiu:disabled { opacity: .6; box-shadow: none; transform: none; }
+.ZhuYaoAnNiu.WeiHong { background: linear-gradient(110deg, #FF6B7E, #F0526E); box-shadow: 0 10px 22px rgba(240, 82, 110, .25); }
+.FuKuanKa {
+  position: relative; overflow: hidden; padding: 16px 18px 14px; border-radius: 24px; color: #fff;
+  background: radial-gradient(circle at 92% 4%, rgba(255, 255, 255, .2) 0, transparent 30%), linear-gradient(140deg, #161A4C 0%, #2E2E8D 55%, #196D94 120%);
+  box-shadow: 0 14px 28px rgba(28, 35, 105, .22);
+}
+.FuKuanKaTou { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; }
+.FuKuanKaTou span { display: inline-flex; align-items: center; gap: 6px; }
+.FuKuanKaTou .TuBiao { width: 16px; height: 16px; }
+.FuKuanKaTou small { font-size: 9px; letter-spacing: 1.6px; opacity: .55; }
+.ErWeiMaHe { width: 210px; margin: 13px auto 11px; padding: 11px; border-radius: 18px; background: #fff; display: flex; justify-content: center; box-shadow: 0 12px 28px rgba(0, 0, 0, .22); }
+.ErWeiMaHe svg { display: block; width: 100%; height: auto; border-radius: 4px; }
+.FuKuanKaDi { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+.FuKuanKaDi b { font-weight: 700; }
+.FuKuanKaDi span { font-family: "Bahnschrift", "Consolas", monospace; letter-spacing: .5px; opacity: .86; }
+.FuKuanTiShi { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 10px; font-size: 10px; color: rgba(255, 255, 255, .55); }
+.FuKuanTiShi .TuBiao { width: 13px; height: 13px; }
+.MoNiKuang { margin-top: 12px; padding: 12px 13px 13px; background: #F7F9FF; border: 1px solid #E8ECF8; border-radius: 18px; }
+.MoNiBiao { display: flex; align-items: center; gap: 5px; margin-bottom: 9px; font-size: 11.5px; font-weight: 700; color: #5655E8; }
+.MoNiBiao .TuBiao { width: 15px; height: 15px; }
+.MoNiHang { display: grid; grid-template-columns: 1.35fr .85fr; gap: 8px; margin-bottom: 9px; }
+.MoNiHang select, .MoNiHang input { width: 100%; height: 40px; padding: 0 10px; border-radius: 12px; border: 1.5px solid #E5EAF6; background: #fff; color: #24305A; font-size: 12.5px; outline: none; min-width: 0; }
+.GuaShiKaPian { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 4px 4px; }
+.GuaShiTu { width: 64px; height: 64px; margin-bottom: 11px; border-radius: 22px; background: #FFF0F2; color: #F05B75; display: flex; align-items: center; justify-content: center; }
+.GuaShiTu .TuBiao { width: 30px; height: 30px; }
+.GuaShiKaPian h3 { margin: 0 0 7px; font-size: 18px; }
+.GuaShiKaPian p { margin: 0 auto; max-width: 300px; font-size: 12px; line-height: 1.8; color: var(--WenZi2); }
+.KaHaoXianShi { margin-top: 12px; padding: 7px 13px; border-radius: 11px; background: #F5F7FD; color: #596384; font-family: "Bahnschrift", "Consolas", monospace; font-size: 12px; letter-spacing: .5px; }
+.TanChuangAnNiuLie { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px; margin-top: 17px; }
+.CiYaoAnNiu { height: 52px; border-radius: 16px; background: #F3F5FB; color: #5D6888; font-size: 14px; font-weight: 700; }
+.XuanZeKuang { width: 100%; height: 50px; padding: 0 12px; border-radius: 15px; border: 1.5px solid #E6EAF7; background: #F9FBFF; color: #1B2648; font-size: 14px; outline: none; }
+.TingShiCeng { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 300; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.TingShi { display: flex; align-items: center; gap: 8px; max-width: 86vw; padding: 11px 18px; border-radius: 99px; background: #10173E; color: #fff; box-shadow: 0 12px 30px rgba(8, 14, 45, .35); font-size: 12.5px; animation: TingShiJin .25s ease; }
+.TingShi .TuBiao { width: 16px; height: 16px; }
+.TingShi.ChengGong .TuBiao { color: #6FF1CF; }
+.TingShi.CuoWu { background: #C83652; }
+@keyframes TingShiJin { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* ==================== 管理端 ==================== */
+.GuanLiKe { display: flex; align-items: stretch; min-height: 100vh; background: #F3F5FC; }
+.CeBianLan {
+  position: sticky; top: 0; width: 238px; height: 100vh; flex: none; overflow: hidden; display: flex; flex-direction: column;
+  padding: 25px 15px 18px; color: #fff;
+  background: linear-gradient(180deg, #0B1034 0%, #11194A 62%, #15245A 100%);
+}
+.CeBianLan:before { content: ""; position: absolute; width: 270px; height: 270px; right: -130px; top: -90px; border-radius: 50%; background: radial-gradient(circle, rgba(96, 94, 255, .45), transparent 68%); pointer-events: none; }
+.CeBianPinPai { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 0 8px 23px; }
+.CeBianLogo { width: 40px; height: 40px; flex: none; border-radius: 13px; background: linear-gradient(135deg, #6B67FF, #2AC5D6); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(79, 83, 240, .35); }
+.CeBianLogo .TuBiao { width: 22px; height: 22px; }
+.CeBianPinPai b { display: block; font-size: 16px; letter-spacing: .6px; line-height: 1.3; }
+.CeBianPinPai small { display: block; margin-top: 2px; font-size: 9.5px; letter-spacing: 1.5px; color: rgba(255, 255, 255, .43); }
+.CeBianFenZu { position: relative; z-index: 1; padding: 14px 13px 7px; font-size: 10px; letter-spacing: 1.6px; color: rgba(255, 255, 255, .34); }
+.DaoHangAnNiu {
+  position: relative; z-index: 1; width: 100%; display: flex; align-items: center; gap: 11px; margin-bottom: 4px; padding: 12px 13px;
+  border-radius: 14px; color: rgba(255, 255, 255, .62); font-size: 13px; text-align: left; transition: .18s;
+}
+.DaoHangAnNiu .TuBiao { width: 19px; height: 19px; }
+.DaoHangAnNiu:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.DaoHangAnNiu.HuoDong { color: #fff; font-weight: 700; background: linear-gradient(100deg, rgba(105, 102, 255, .36), rgba(42, 197, 214, .13)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); }
+.DaoHangAnNiu.HuoDong:before { content: ""; position: absolute; left: 0; top: 11px; bottom: 11px; width: 3px; border-radius: 3px; background: #8A86FF; }
+.CeBianDiBu { position: relative; z-index: 1; margin-top: auto; padding: 13px 14px; border-radius: 17px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .08); font-size: 10.5px; line-height: 1.8; color: rgba(255, 255, 255, .54); }
+.CeBianDiBu b { display: block; margin-bottom: 3px; font-size: 11.5px; color: rgba(255, 255, 255, .86); }
+.CeBianDiBu code { display: inline-block; margin-top: 3px; padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, .09); color: #A6EBF1; font-family: "Consolas", monospace; font-size: 10px; }
+.GuanLiZhu { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.DingBuLan {
+  position: sticky; top: 0; z-index: 20; height: 86px; flex: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 33px; border-bottom: 1px solid #E9EDF8; background: rgba(255, 255, 255, .76); backdrop-filter: blur(12px);
+}
+.DingBuZuo h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: .2px; }
+.DingBuZuo p { margin: 4px 0 0; font-size: 11.5px; color: var(--WenZi2); }
+.DingBuYou { display: flex; align-items: center; gap: 14px; }
+.RiQiPian { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 12px; background: #fff; border: 1px solid #EBEFF9; color: #586386; font-size: 11.5px; white-space: nowrap; }
+.RiQiPian .TuBiao { width: 15px; height: 15px; }
+.DingBuTongZhi { width: 37px; height: 37px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #EBEFF9; color: #616C8B; cursor: pointer; }
+.DingBuTongZhi .TuBiao { width: 18px; height: 18px; }
+.DingBuYongHu { display: flex; align-items: center; gap: 9px; padding-left: 14px; border-left: 1px solid #E6EAF5; }
+.DingBuYongHu b { display: block; font-size: 12.5px; }
+.DingBuYongHu small { display: block; margin-top: 2px; font-size: 10.5px; color: var(--WenZi3); }
+.TuiChuAnNiu { width: 37px; height: 37px; margin-left: 2px; border-radius: 12px; border: 1px solid #EBEFF9; background: #fff; color: #7A84A1; display: flex; align-items: center; justify-content: center; }
+.TuiChuAnNiu:hover { color: #F05772; border-color: #FFD8DF; }
+.TuiChuAnNiu .TuBiao { width: 18px; height: 18px; }
+.GuanLiNeiRong { flex: 1; min-width: 0; padding: 22px 33px 34px; }
+.XiaoTouXiang { width: 34px; height: 34px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0; }
+.TdYongHu { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.TdYongHu b { display: block; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.TdYongHu small { display: block; margin-top: 1px; font-size: 10.5px; color: var(--WenZi3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 数据总览 */
+.ZongLanTou { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; }
+.ZongLanTou h2 { margin: 0; font-size: 21px; font-weight: 800; }
+.ZongLanTou p { margin: 5px 0 0; font-size: 12px; color: var(--WenZi2); }
+.ZongLanShiJian { padding: 7px 13px; border-radius: 99px; background: #fff; border: 1px solid #E9EDF8; font-size: 11.5px; color: var(--WenZi3); white-space: nowrap; }
+.KpiWangGe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 16px; }
+.KpiKa { position: relative; overflow: hidden; padding: 16px 17px 14px; border-radius: 20px; background: #fff; border: 1px solid #F0F3FB; box-shadow: 0 10px 26px rgba(35, 48, 105, .05); }
+.KpiDing { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+.KpiTuBiao { width: 35px; height: 35px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.KpiTuBiao .TuBiao { width: 18px; height: 18px; }
+.KpiZi { background: #EFEEFF; color: #5A57F1; }
+.KpiQing { background: #E8FAF7; color: #0FA99F; }
+.KpiLan { background: #EAF3FF; color: #3A86EE; }
+.KpiCheng { background: #FFF2E9; color: #F18D4E; }
+.KpiBiaoQian { font-size: 12px; font-weight: 600; color: var(--WenZi2); }
+.KpiZhi { font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 29px; font-weight: 700; line-height: 1.1; letter-spacing: .3px; }
+.KpiZhi small { margin-left: 4px; font-family: "Microsoft YaHei UI", sans-serif; font-size: 11px; font-weight: 500; color: var(--WenZi3); }
+.KpiFu { display: flex; align-items: center; gap: 5px; margin-top: 9px; font-size: 10.5px; color: var(--WenZi3); }
+.KpiFu .Sheng { color: #11A487; font-weight: 700; }
+.KpiFu .Jiang { color: #EC6C65; font-weight: 700; }
+.TuBiaoWangGe { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 15px; margin-bottom: 16px; }
+.TuBiaoKa { min-width: 0; padding: 16px 19px 12px; border-radius: 20px; background: #fff; border: 1px solid #F0F3FB; box-shadow: 0 10px 26px rgba(35, 48, 105, .05); }
+.TuBiaoKaTou { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.TuBiaoKaTou h3 { margin: 0; font-size: 14.5px; font-weight: 700; }
+.TuBiaoKaTou p { margin: 4px 0 0; font-size: 10.5px; color: var(--WenZi3); }
+.TuBiaoTouXinXi { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 9px; background: #F5F7FD; font-size: 10.5px; color: #677291; white-space: nowrap; }
+.TuBiaoTouXinXi .TuBiao { width: 13px; height: 13px; }
+.QuShiTu { width: 100%; height: 232px; }
+.QuShiTu svg { display: block; width: 100%; height: 100%; }
+.TuBiaoZuoBiao { font-size: 11px; font-family: "Microsoft YaHei UI", sans-serif; fill: #98A2BC; }
+.HuanXingNeiRong { display: flex; align-items: center; gap: 17px; min-height: 232px; }
+.HuanXingQu { position: relative; width: 178px; height: 178px; flex: none; }
+.HuanXingTu { display: block; width: 100%; height: 100%; }
+.HuanXingZhongXin { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+.HuanXingZhongXin span { font-size: 10px; color: var(--WenZi3); }
+.HuanXingZhongXin b { margin-top: 3px; font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; }
+.HuanXingTuShuo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.TuShuoHang { display: flex; align-items: center; gap: 7px; font-size: 11.5px; }
+.TuShuoDian { width: 8px; height: 8px; flex: none; border-radius: 50%; }
+.TuShuoMing { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #546083; }
+.TuShuoZhi { font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; color: #1B2548; white-space: nowrap; }
+.TuShuoZhanBi { width: 32px; flex: none; text-align: right; font-size: 10.5px; color: var(--WenZi3); }
+.BottomWangGe { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 15px; }
+.ZuiJinKa { min-width: 0; padding: 16px 18px 5px; border-radius: 20px; background: #fff; border: 1px solid #F0F3FB; box-shadow: 0 10px 26px rgba(35, 48, 105, .05); }
+.ZuiJinBiao .BiaoTou, .ZuiJinBiao .BiaoHang { display: grid; grid-template-columns: 1.45fr 1.35fr .95fr .62fr; align-items: center; gap: 10px; }
+.ZuiJinBiao .BiaoTou { padding: 5px 0 8px; border-bottom: 1px solid #F0F3FA; font-size: 10.5px; color: var(--WenZi3); }
+.ZuiJinBiao .BiaoHang { padding: 9px 0; border-bottom: 1px solid #F4F6FC; font-size: 11.5px; }
+.ZuiJinBiao .BiaoHang:last-child { border-bottom: none; }
+.ShangHuLie { min-width: 0; }
+.ShangHuLie b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.ShangHuLie small { display: block; margin-top: 2px; font-size: 10px; color: var(--WenZi3); }
+.JinEZouShi { text-align: right; font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.JinEZouShi.Jia { color: #10A88C; }
+.GuaShiTiShiKa { padding: 16px 17px; border-radius: 20px; background: #fff; border: 1px solid #F0F3FB; box-shadow: 0 10px 26px rgba(35, 48, 105, .05); }
+.TiShiKaTou { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
+.TiShiKaTou h3 { margin: 0; font-size: 14.5px; }
+.ShuLiangPian { padding: 3px 9px; border-radius: 99px; background: #FFF1F0; color: #EE5A68; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+.GuaShiHang { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; padding: 10px 11px; border-radius: 16px; background: #FFF8F7; border: 1px solid #FFE8E5; }
+.GuaShiHang > div:nth-child(2) { flex: 1; min-width: 0; }
+.GuaShiHang b { display: block; font-size: 12.5px; }
+.GuaShiHang small { display: block; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; color: #8C7B84; }
+.XiangQingAnNiu { flex: none; padding: 6px 9px; border-radius: 10px; border: 1px solid #FFD7DC; background: #fff; color: #E95970; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+.JianKangTiShi { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; font-size: 10.5px; line-height: 1.75; color: #7883A2; }
+.JianKangTiShi .TuBiao { width: 15px; height: 15px; margin-top: 2px; color: #1AB399; }
+
+/* 工具栏、表格、分页 */
+.YeGongJuTiao { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 11px 13px; border-radius: 18px; background: #fff; border: 1px solid #F0F3FB; box-shadow: 0 8px 22px rgba(35, 48, 105, .04); }
+.SouSuoKuang { display: flex; align-items: center; gap: 8px; flex: 1; max-width: 340px; height: 41px; padding: 0 12px; border-radius: 12px; background: #F5F7FD; color: #8B96B5; }
+.SouSuoKuang .TuBiao { width: 16px; height: 16px; }
+.SouSuoKuang input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: #26315A; font-size: 12.5px; }
+.JueSeShaiXuan { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #F5F7FD; }
+.JueSeAn { padding: 8px 12px; border-radius: 9px; color: #7B86A5; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.JueSeAn.HuoDong { background: #fff; color: #5451EF; box-shadow: 0 3px 10px rgba(65, 70, 160, .12); }
+.GongJuYouKong { flex: 1; }
+.JiaYongHuAnNiu { display: flex; align-items: center; gap: 5px; height: 41px; padding: 0 15px; border-radius: 12px; background: linear-gradient(110deg, #5654F4, #7C5CF6); color: #fff; font-size: 12.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 18px rgba(85, 85, 240, .24); }
+.JiaYongHuAnNiu .TuBiao { width: 15px; height: 15px; }
+.LiuShuiAnQuanTiShi { display: inline-flex; align-items: center; gap: 5px; color: #8B95B0; font-size: 11px; white-space: nowrap; }
+.LiuShuiAnQuanTiShi .TuBiao { width: 14px; height: 14px; color: #1AB399; }
+.BiaoGeKa { border-radius: 20px; background: #fff; border: 1px solid #F0F3FB; box-shadow: 0 10px 26px rgba(35, 48, 105, .05); overflow: hidden; }
+.YongHuBiao .BiaoTou, .YongHuBiao .BiaoHang { display: grid; grid-template-columns: 1.45fr 1.15fr .72fr 1.25fr .8fr .82fr 1.25fr; align-items: center; gap: 10px; padding-left: 18px; padding-right: 18px; }
+.YongHuBiao .BiaoTou { height: 42px; background: #F9FAFE; border-bottom: 1px solid #EEF2FA; font-size: 10.5px; color: #8A94B0; }
+.YongHuBiao .BiaoHang { min-height: 57px; padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid #F3F5FB; font-size: 12px; }
+.YongHuBiao .BiaoHang:last-child { border-bottom: none; }
+.YongHuBiao .BiaoHang:hover { background: #FBFCFF; }
+.ZhuangTaiPian { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: #0E9F81; white-space: nowrap; }
+.ZhuangTaiPian:before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ZhuangTaiPian.GuaShi { color: #EE5B70; }
+.ZhuangTaiPian.WeiKaiKa { color: #98A1B8; }
+.ZhuangTaiPian.WeiKaiKa:before { background: #CBD3E4; }
+.ZhangHaoWenBen { font-family: "Bahnschrift", "Consolas", monospace; font-size: 11.5px; letter-spacing: .2px; color: #3F4A6B; }
+.KaHaoWenBen { font-family: "Bahnschrift", "Consolas", monospace; font-size: 11.5px; letter-spacing: .2px; color: #394569; white-space: nowrap; }
+.YuEWenBen { font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.HangDongZuo { display: flex; gap: 6px; justify-content: flex-end; align-items: center; }
+.HangAnNiu { padding: 6px 10px; border-radius: 9px; border: 1px solid #E6EBF7; background: #fff; color: #5E6A8C; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.HangAnNiu:hover { border-color: #C9D3EF; color: #3848A0; }
+.HangAnNiu.Zhu { background: #FAF9FF; border-color: #DCD9FF; color: #5452EC; }
+.HangAnNiu.Hong { background: #FFF9FA; border-color: #FFDCE2; color: #E85C72; }
+.HangAnNiu.Lv { background: #F8FEFC; border-color: #CEEEE8; color: #0E9F81; }
+.FenYeTiao { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-top: 1px solid #F1F4FB; background: #fff; color: var(--WenZi3); font-size: 11.5px; }
+.FenYeAn { display: flex; align-items: center; gap: 5px; }
+.FenYeAnNiu { min-width: 31px; height: 31px; padding: 0 8px; border-radius: 9px; border: 1px solid #E8ECF7; background: #fff; color: #657190; display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 600; }
+.FenYeAnNiu.HuoDong { background: #5553F1; border-color: #5553F1; color: #fff; }
+.FenYeAnNiu:disabled { opacity: .38; }
+.FenYeShengLue { color: var(--WenZi3); padding: 0 2px; font-size: 11.5px; }
+.LiuShuiBiao .BiaoTou, .LiuShuiBiao .BiaoHang { display: grid; grid-template-columns: .5fr 1fr 1.3fr 1.15fr .55fr 1.1fr .75fr .85fr; align-items: center; gap: 10px; padding-left: 18px; padding-right: 18px; }
+.LiuShuiBiao .BiaoTou { height: 42px; background: #F9FAFE; border-bottom: 1px solid #EEF2FA; font-size: 10.5px; color: #8A94B0; }
+.LiuShuiBiao .BiaoHang { min-height: 55px; padding-top: 9px; padding-bottom: 9px; border-bottom: 1px solid #F3F5FB; font-size: 11.5px; }
+.LiuShuiBiao .BiaoHang:last-child { border-bottom: none; }
+.LiuShuiBiao .BiaoHang:hover { background: #FBFCFF; }
+.LiuShuiShiJian { white-space: nowrap; font-size: 10.5px; }
+.ShangHuWenBen { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.LeiXingPian { display: inline-flex; align-items: center; justify-content: center; padding: 4px 8px; border-radius: 8px; font-size: 10.5px; font-weight: 600; font-style: normal; white-space: nowrap; }
+.LeiXingPian.XiaoFei { background: #FFF1EC; color: #E77C51; }
+.LeiXingPian.ChongZhi { background: #E9F9F3; color: #109D80; }
+
+/* 系统说明 */
+.BangZhuWangGe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.BangZhuKa { padding: 22px 24px; border-radius: 20px; background: #fff; border: 1px solid #F0F3FB; box-shadow: 0 10px 26px rgba(35, 48, 105, .05); }
+.BangZhuKa h3 { margin: 0 0 12px; font-size: 15px; }
+.BangZhuKa p { margin: 0 0 12px; font-size: 12px; line-height: 1.85; color: var(--WenZi2); }
+.BangZhuDaKa { grid-column: 1 / -1; color: #fff; background: radial-gradient(600px 300px at 94% 0%, rgba(102, 96, 255, .65), transparent 64%), linear-gradient(115deg, #11183F 0%, #252A85 56%, #146B7C 130%); border: none; padding: 28px 30px; }
+.BangZhuXiaoBiao { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; background: rgba(255, 255, 255, .1); font-size: 11px; letter-spacing: .6px; color: #C9CFFF; }
+.BangZhuXiaoBiao .TuBiao { width: 14px; height: 14px; }
+.BangZhuDaKa h2 { margin: 14px 0 12px; font-size: 30px; line-height: 1.3; letter-spacing: .5px; }
+.BangZhuDaKa p { max-width: 760px; margin: 0 0 16px; font-size: 12.5px; line-height: 1.9; color: rgba(255, 255, 255, .67); }
+.BangZhuDaKa p code { padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, .12); color: #AEEEEC; font-family: "Consolas", monospace; }
+.JiShuPianLie { display: flex; flex-wrap: wrap; gap: 8px; }
+.JiShuPian { padding: 6px 11px; border-radius: 10px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .12); font-size: 11px; color: rgba(255, 255, 255, .83); }
+.ZhangHaoHang { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #F3F5FB; }
+.ZhangHaoHang:last-child { border-bottom: none; }
+.ZhangHaoHang b { display: block; font-size: 12.5px; }
+.ZhangHaoHang small { display: block; margin-top: 2px; color: var(--WenZi3); font-size: 11px; font-family: "Bahnschrift", "Consolas", monospace; }
+.DaiMaKuai { padding: 12px 14px; border-radius: 14px; background: #F7F9FF; border: 1px solid #E9EEFA; font-size: 11.5px; line-height: 2.05; color: #5D6888; }
+.DaiMaKuai code { padding: 2px 6px; border-radius: 6px; background: #ECEBFF; color: #504DE4; font-family: "Consolas", monospace; font-size: 11px; }
+.YanShiLuXian { margin: 0; padding-left: 18px; color: var(--WenZi2); font-size: 12px; line-height: 2; }
+.YanShiLuXian b { color: #3A4464; }
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 1260px) {
+  .DengLuBeiJing { grid-template-columns: minmax(0, 1fr) minmax(410px, .9fr); padding-left: 4vw; padding-right: 4vw; }
+  .DengLuKa { padding: 32px 30px 24px; }
+  .DengLuKaZhanShi { transform: scale(.9); transform-origin: left top; margin-bottom: -18px; }
+  .XueShengWuTai { gap: 3vw; padding-left: 4vw; padding-right: 4vw; }
+  .GuanLiNeiRong { padding-left: 24px; padding-right: 24px; }
+  .DingBuLan { padding-left: 24px; padding-right: 24px; }
+}
+@media (max-width: 1080px) {
+  .WuTaiZuo { display: none; }
+  .XueShengWuTai { justify-content: center; }
+  .TuBiaoWangGe, .BottomWangGe { grid-template-columns: 1fr; }
+  .KpiWangGe { grid-template-columns: repeat(2, 1fr); }
+  .CeBianLan { width: 210px; }
+  .DingBuYou .RiQiPian { display: none; }
+  .YongHuBiao { min-width: 960px; }
+  .LiuShuiBiao { min-width: 1080px; }
+  .BiaoGeKa { overflow-x: auto; }
+  .FenYeTiao { min-width: 720px; }
+  .YeGongJuTiao { flex-wrap: wrap; }
+}
+@media (max-width: 980px) {
+  .DengLuBeiJing { grid-template-columns: 1fr; padding: 26px 20px; }
+  .DengLuZuo { display: none; }
+  .DengLuYou { width: 100%; }
+}
+@media (max-width: 760px) {
+  .XueShengKe { background: #F5F7FF; }
+  .XueShengWuTai { display: block; min-height: 100vh; padding: 0; }
+  .WuTaiGuang { display: none; }
+  .ShouJiQu { display: block; }
+  .ShouJiKuang { width: 100%; height: 100vh; max-height: none; padding: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .ShouJiPing { border-radius: 0; height: 100vh; }
+  .ShouJiZhuangTaiLan { height: 42px; padding-top: 11px; }
+  .ShouJiNeiRong { padding-bottom: 100px; }
+  .GuanLiKe { min-height: auto; flex-direction: column; }
+  .CeBianLan { position: relative; width: 100%; height: auto; padding: 16px 14px 12px; }
+  .CeBianPinPai { padding-bottom: 10px; }
+  .CeBianFenZu, .CeBianDiBu { display: none; }
+  .CeBianLan .DaoHangAnNiu { display: inline-flex; width: auto; margin: 3px 3px 0 0; padding: 8px 10px; font-size: 11.5px; }
+  .DaoHangAnNiu .TuBiao { width: 16px; height: 16px; }
+  .DingBuLan { height: auto; padding: 13px 16px; flex-wrap: wrap; gap: 8px; }
+  .DingBuYou { gap: 8px; }
+  .DingBuYongHu { border-left: none; padding-left: 0; }
+  .TuiChuAnNiu { width: 34px; height: 34px; }
+  .DingBuTongZhi { display: none; }
+  .GuanLiNeiRong { padding: 15px 14px 26px; }
+  .BangZhuWangGe { grid-template-columns: 1fr; }
+  .BangZhuDaKa { grid-column: auto; padding: 22px 20px; }
+  .BangZhuDaKa h2 { font-size: 24px; }
+}
+@media (max-width: 480px) {
+  .DengLuKa { padding: 28px 22px 22px; border-radius: 26px; }
+  .DengLuKa h2 { font-size: 24px; }
+  .TanChuangKa { padding: 20px 17px 18px; border-radius: 24px; }
+  .ZhuangTaiTu .TuBiao { width: 15px; height: 15px; }
+}
+@media (max-height: 880px) {
+  .ShouJiKuang { height: 94vh; }
+  .DengLuKaZhanShi { transform: scale(.82); transform-origin: left top; margin-bottom: -44px; }
+  .WuTaiZhuTi { margin-top: 34px; }
+  .WuTaiGongNeng { margin-bottom: 20px; }
+}
