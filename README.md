@@ -85,6 +85,7 @@ campus_card.exe
 │  ├─ C核心读取Web数据.txt          C / Web 互通验证
 │  └─ web/                    学生端与运营后台页面
 ├─ LICENSE                    MIT License
+├─ .gitattributes             Windows 批处理强制使用 CRLF 换行
 └─ .gitignore
 ```
 
